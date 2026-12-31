@@ -1,0 +1,1049 @@
+{
+  "dataset": {
+    "name": "Boston Housing Dataset",
+    "rows": 506,
+    "features_count": 13,
+    "train_rows": 354,
+    "test_rows": 152,
+    "target_unit": "USD \u00d7 1,000 (1970s median home value)",
+    "note": "Historical benchmark dataset retained for compatibility with the original notebook. Values represent 1970s median owner-occupied home prices in $1,000s."
+  },
+  "trained_at": "2026-12-31T19:55:23.558592+00:00",
+  "best_model": {
+    "name": "Gradient Boosting",
+    "r2": 0.8879,
+    "adjusted_r2": 0.8774,
+    "rmse": 2.8896,
+    "mae": 2.0188,
+    "mse": 8.3495,
+    "cv_r2_mean": 0.9037,
+    "cv_r2_std": 0.0212
+  },
+  "models": [
+    {
+      "name": "Gradient Boosting",
+      "r2": 0.8879,
+      "adjusted_r2": 0.8774,
+      "rmse": 2.8896,
+      "mae": 2.0188,
+      "mse": 8.3495,
+      "cv_r2_mean": 0.9037,
+      "cv_r2_std": 0.0212
+    },
+    {
+      "name": "Random Forest",
+      "r2": 0.8709,
+      "adjusted_r2": 0.8588,
+      "rmse": 3.1012,
+      "mae": 2.101,
+      "mse": 9.6175,
+      "cv_r2_mean": 0.8701,
+      "cv_r2_std": 0.0336
+    },
+    {
+      "name": "Decision Tree",
+      "r2": 0.8483,
+      "adjusted_r2": 0.834,
+      "rmse": 3.362,
+      "mae": 2.4467,
+      "mse": 11.3027,
+      "cv_r2_mean": 0.7728,
+      "cv_r2_std": 0.1035
+    },
+    {
+      "name": "Linear Regression",
+      "r2": 0.7112,
+      "adjusted_r2": 0.684,
+      "rmse": 4.6387,
+      "mae": 3.1627,
+      "mse": 21.5174,
+      "cv_r2_mean": 0.7152,
+      "cv_r2_std": 0.0375
+    },
+    {
+      "name": "Ridge Regression",
+      "r2": 0.7108,
+      "adjusted_r2": 0.6836,
+      "rmse": 4.6421,
+      "mae": 3.161,
+      "mse": 21.5487,
+      "cv_r2_mean": 0.7152,
+      "cv_r2_std": 0.0375
+    }
+  ],
+  "feature_order": [
+    "CRIM",
+    "ZN",
+    "INDUS",
+    "CHAS",
+    "NOX",
+    "RM",
+    "AGE",
+    "DIS",
+    "RAD",
+    "TAX",
+    "PTRATIO",
+    "B",
+    "LSTAT"
+  ],
+  "features": {
+    "CRIM": {
+      "label": "Crime Rate",
+      "group": "neighborhood",
+      "unit": "per capita",
+      "step": 0.05,
+      "description": "Per capita crime rate by town.",
+      "impact_hint": "lower",
+      "key": "CRIM",
+      "min": 0.0063,
+      "max": 88.9762,
+      "mean": 3.6135,
+      "median": 0.2565,
+      "std": 8.6015,
+      "default": 0.26
+    },
+    "ZN": {
+      "label": "Residential Zoning",
+      "group": "neighborhood",
+      "unit": "%",
+      "step": 1.0,
+      "description": "Proportion of residential land zoned for lots over 25,000 sq.ft.",
+      "impact_hint": "higher",
+      "key": "ZN",
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 11.3636,
+      "median": 0.0,
+      "std": 23.3225,
+      "default": 0.0
+    },
+    "INDUS": {
+      "label": "Industrial Area",
+      "group": "neighborhood",
+      "unit": "%",
+      "step": 0.1,
+      "description": "Proportion of non-retail business acres per town.",
+      "impact_hint": "lower",
+      "key": "INDUS",
+      "min": 0.46,
+      "max": 27.74,
+      "mean": 11.1368,
+      "median": 9.69,
+      "std": 6.8604,
+      "default": 9.69
+    },
+    "CHAS": {
+      "label": "Charles Riverfront",
+      "group": "property",
+      "unit": "binary",
+      "step": 1,
+      "description": "1 if the tract borders the Charles River, 0 otherwise.",
+      "impact_hint": "higher",
+      "key": "CHAS",
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0692,
+      "median": 0.0,
+      "std": 0.254,
+      "default": 0
+    },
+    "NOX": {
+      "label": "Air Pollution (NOx)",
+      "group": "location",
+      "unit": "ppm/10",
+      "step": 0.005,
+      "description": "Nitric oxides concentration (parts per 10 million).",
+      "impact_hint": "lower",
+      "key": "NOX",
+      "min": 0.385,
+      "max": 0.871,
+      "mean": 0.5547,
+      "median": 0.538,
+      "std": 0.1159,
+      "default": 0.54
+    },
+    "RM": {
+      "label": "Average Rooms",
+      "group": "property",
+      "unit": "rooms",
+      "step": 0.1,
+      "description": "Average number of rooms per dwelling.",
+      "impact_hint": "higher",
+      "key": "RM",
+      "min": 3.561,
+      "max": 8.78,
+      "mean": 6.2846,
+      "median": 6.2085,
+      "std": 0.7026,
+      "default": 6.21
+    },
+    "AGE": {
+      "label": "Older Homes Share",
+      "group": "property",
+      "unit": "%",
+      "step": 0.5,
+      "description": "Proportion of owner-occupied units built prior to 1940.",
+      "impact_hint": "lower",
+      "key": "AGE",
+      "min": 2.9,
+      "max": 100.0,
+      "mean": 68.5749,
+      "median": 77.5,
+      "std": 28.1489,
+      "default": 77.5
+    },
+    "DIS": {
+      "label": "Distance to Job Centers",
+      "group": "location",
+      "unit": "mi (weighted)",
+      "step": 0.1,
+      "description": "Weighted distances to five Boston employment centres.",
+      "impact_hint": "mixed",
+      "key": "DIS",
+      "min": 1.1296,
+      "max": 12.1265,
+      "mean": 3.795,
+      "median": 3.2074,
+      "std": 2.1057,
+      "default": 3.21
+    },
+    "RAD": {
+      "label": "Highway Accessibility",
+      "group": "location",
+      "unit": "index",
+      "step": 1,
+      "description": "Index of accessibility to radial highways (1\u201324).",
+      "impact_hint": "mixed",
+      "key": "RAD",
+      "min": 1.0,
+      "max": 24.0,
+      "mean": 9.5494,
+      "median": 5.0,
+      "std": 8.7073,
+      "default": 5.0
+    },
+    "TAX": {
+      "label": "Property Tax Rate",
+      "group": "finance",
+      "unit": "per $10k",
+      "step": 1,
+      "description": "Full-value property tax rate per $10,000.",
+      "impact_hint": "lower",
+      "key": "TAX",
+      "min": 187.0,
+      "max": 711.0,
+      "mean": 408.2372,
+      "median": 330.0,
+      "std": 168.5371,
+      "default": 330.0
+    },
+    "PTRATIO": {
+      "label": "Pupil-Teacher Ratio",
+      "group": "location",
+      "unit": "ratio",
+      "step": 0.1,
+      "description": "Student-to-teacher ratio by town (lower typically signals better schools).",
+      "impact_hint": "lower",
+      "key": "PTRATIO",
+      "min": 12.6,
+      "max": 22.0,
+      "mean": 18.4555,
+      "median": 19.05,
+      "std": 2.1649,
+      "default": 19.05
+    },
+    "B": {
+      "label": "Demographic Index (B)",
+      "group": "finance",
+      "unit": "index",
+      "step": 1,
+      "description": "Historical 1970s census index 1000(Bk \u2212 0.63)\u00b2, retained strictly for compatibility with the original notebook.",
+      "impact_hint": "mixed",
+      "key": "B",
+      "min": 0.32,
+      "max": 396.9,
+      "mean": 356.674,
+      "median": 391.44,
+      "std": 91.2949,
+      "default": 391.44
+    },
+    "LSTAT": {
+      "label": "Lower-Status Population",
+      "group": "neighborhood",
+      "unit": "%",
+      "step": 0.1,
+      "description": "Percentage of lower-status population in the tract.",
+      "impact_hint": "lower",
+      "key": "LSTAT",
+      "min": 1.73,
+      "max": 37.97,
+      "mean": 12.6531,
+      "median": 11.36,
+      "std": 7.1411,
+      "default": 11.36
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "LSTAT",
+      "label": "Lower-Status Population",
+      "importance": 40.95
+    },
+    {
+      "feature": "RM",
+      "label": "Average Rooms",
+      "importance": 38.67
+    },
+    {
+      "feature": "DIS",
+      "label": "Distance to Job Centers",
+      "importance": 8.9
+    },
+    {
+      "feature": "PTRATIO",
+      "label": "Pupil-Teacher Ratio",
+      "importance": 3.01
+    },
+    {
+      "feature": "CRIM",
+      "label": "Crime Rate",
+      "importance": 2.13
+    },
+    {
+      "feature": "AGE",
+      "label": "Older Homes Share",
+      "importance": 1.64
+    },
+    {
+      "feature": "NOX",
+      "label": "Air Pollution (NOx)",
+      "importance": 1.59
+    },
+    {
+      "feature": "TAX",
+      "label": "Property Tax Rate",
+      "importance": 1.29
+    },
+    {
+      "feature": "B",
+      "label": "Demographic Index (B)",
+      "importance": 0.99
+    },
+    {
+      "feature": "INDUS",
+      "label": "Industrial Area",
+      "importance": 0.33
+    },
+    {
+      "feature": "RAD",
+      "label": "Highway Accessibility",
+      "importance": 0.3
+    },
+    {
+      "feature": "CHAS",
+      "label": "Charles Riverfront",
+      "importance": 0.14
+    },
+    {
+      "feature": "ZN",
+      "label": "Residential Zoning",
+      "importance": 0.06
+    }
+  ],
+  "linear_coefficients": {
+    "CRIM": -1.1083,
+    "ZN": 0.8084,
+    "INDUS": 0.3431,
+    "CHAS": 0.8139,
+    "NOX": -1.798,
+    "RM": 2.9139,
+    "AGE": -0.2989,
+    "DIS": -2.9425,
+    "RAD": 2.0942,
+    "TAX": -1.4471,
+    "PTRATIO": -2.0523,
+    "B": 1.0238,
+    "LSTAT": -3.8858
+  },
+  "target_stats": {
+    "min": 5.0,
+    "max": 50.0,
+    "mean": 22.53,
+    "median": 21.2,
+    "p25": 17.02,
+    "p75": 25.0,
+    "std": 9.2
+  },
+  "actual_vs_predicted": [
+    {
+      "actual": 23.6,
+      "predicted": 23.11
+    },
+    {
+      "actual": 32.4,
+      "predicted": 31.9
+    },
+    {
+      "actual": 13.6,
+      "predicted": 15.61
+    },
+    {
+      "actual": 22.8,
+      "predicted": 24.01
+    },
+    {
+      "actual": 16.1,
+      "predicted": 17.15
+    },
+    {
+      "actual": 20.0,
+      "predicted": 22.21
+    },
+    {
+      "actual": 17.8,
+      "predicted": 18.17
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.51
+    },
+    {
+      "actual": 19.6,
+      "predicted": 21.11
+    },
+    {
+      "actual": 16.8,
+      "predicted": 20.98
+    },
+    {
+      "actual": 21.5,
+      "predicted": 20.58
+    },
+    {
+      "actual": 18.9,
+      "predicted": 18.35
+    },
+    {
+      "actual": 7.0,
+      "predicted": 7.11
+    },
+    {
+      "actual": 21.2,
+      "predicted": 21.86
+    },
+    {
+      "actual": 18.5,
+      "predicted": 20.29
+    },
+    {
+      "actual": 29.8,
+      "predicted": 24.67
+    },
+    {
+      "actual": 18.8,
+      "predicted": 18.95
+    },
+    {
+      "actual": 10.2,
+      "predicted": 10.0
+    },
+    {
+      "actual": 50.0,
+      "predicted": 45.46
+    },
+    {
+      "actual": 14.1,
+      "predicted": 16.14
+    },
+    {
+      "actual": 25.2,
+      "predicted": 24.05
+    },
+    {
+      "actual": 29.1,
+      "predicted": 25.17
+    },
+    {
+      "actual": 12.7,
+      "predicted": 14.05
+    },
+    {
+      "actual": 22.4,
+      "predicted": 21.07
+    },
+    {
+      "actual": 14.2,
+      "predicted": 15.38
+    },
+    {
+      "actual": 13.8,
+      "predicted": 16.25
+    },
+    {
+      "actual": 20.3,
+      "predicted": 21.81
+    },
+    {
+      "actual": 14.9,
+      "predicted": 13.84
+    },
+    {
+      "actual": 21.7,
+      "predicted": 19.94
+    },
+    {
+      "actual": 18.3,
+      "predicted": 21.81
+    },
+    {
+      "actual": 23.1,
+      "predicted": 19.82
+    },
+    {
+      "actual": 23.8,
+      "predicted": 23.5
+    },
+    {
+      "actual": 15.0,
+      "predicted": 23.82
+    },
+    {
+      "actual": 20.8,
+      "predicted": 20.65
+    },
+    {
+      "actual": 19.1,
+      "predicted": 15.06
+    },
+    {
+      "actual": 19.4,
+      "predicted": 16.25
+    },
+    {
+      "actual": 34.7,
+      "predicted": 33.3
+    },
+    {
+      "actual": 19.5,
+      "predicted": 18.67
+    },
+    {
+      "actual": 24.4,
+      "predicted": 22.11
+    },
+    {
+      "actual": 23.4,
+      "predicted": 23.38
+    },
+    {
+      "actual": 19.7,
+      "predicted": 17.25
+    },
+    {
+      "actual": 28.2,
+      "predicted": 29.8
+    },
+    {
+      "actual": 50.0,
+      "predicted": 44.46
+    },
+    {
+      "actual": 17.4,
+      "predicted": 20.36
+    },
+    {
+      "actual": 22.6,
+      "predicted": 22.39
+    },
+    {
+      "actual": 15.1,
+      "predicted": 14.0
+    },
+    {
+      "actual": 13.1,
+      "predicted": 16.3
+    },
+    {
+      "actual": 24.2,
+      "predicted": 23.88
+    },
+    {
+      "actual": 19.9,
+      "predicted": 18.4
+    },
+    {
+      "actual": 24.0,
+      "predicted": 27.36
+    },
+    {
+      "actual": 18.9,
+      "predicted": 20.83
+    },
+    {
+      "actual": 35.4,
+      "predicted": 36.25
+    },
+    {
+      "actual": 15.2,
+      "predicted": 16.95
+    },
+    {
+      "actual": 26.5,
+      "predicted": 25.24
+    },
+    {
+      "actual": 43.5,
+      "predicted": 48.24
+    },
+    {
+      "actual": 21.2,
+      "predicted": 21.83
+    },
+    {
+      "actual": 18.4,
+      "predicted": 16.08
+    },
+    {
+      "actual": 28.5,
+      "predicted": 32.1
+    },
+    {
+      "actual": 23.9,
+      "predicted": 21.63
+    },
+    {
+      "actual": 18.5,
+      "predicted": 17.64
+    },
+    {
+      "actual": 25.0,
+      "predicted": 22.72
+    },
+    {
+      "actual": 35.4,
+      "predicted": 33.13
+    },
+    {
+      "actual": 31.5,
+      "predicted": 33.42
+    },
+    {
+      "actual": 20.2,
+      "predicted": 19.52
+    },
+    {
+      "actual": 24.1,
+      "predicted": 24.85
+    },
+    {
+      "actual": 20.0,
+      "predicted": 17.0
+    },
+    {
+      "actual": 13.1,
+      "predicted": 13.83
+    },
+    {
+      "actual": 24.8,
+      "predicted": 23.56
+    },
+    {
+      "actual": 30.8,
+      "predicted": 28.93
+    },
+    {
+      "actual": 12.7,
+      "predicted": 15.02
+    },
+    {
+      "actual": 20.0,
+      "predicted": 21.16
+    },
+    {
+      "actual": 23.7,
+      "predicted": 25.86
+    },
+    {
+      "actual": 10.8,
+      "predicted": 11.01
+    },
+    {
+      "actual": 20.6,
+      "predicted": 21.79
+    },
+    {
+      "actual": 20.8,
+      "predicted": 22.67
+    },
+    {
+      "actual": 5.0,
+      "predicted": 6.05
+    },
+    {
+      "actual": 20.1,
+      "predicted": 20.55
+    },
+    {
+      "actual": 48.5,
+      "predicted": 46.04
+    },
+    {
+      "actual": 10.9,
+      "predicted": 11.19
+    },
+    {
+      "actual": 7.0,
+      "predicted": 11.95
+    },
+    {
+      "actual": 20.9,
+      "predicted": 21.71
+    },
+    {
+      "actual": 17.2,
+      "predicted": 11.97
+    },
+    {
+      "actual": 20.9,
+      "predicted": 19.24
+    },
+    {
+      "actual": 9.7,
+      "predicted": 10.52
+    },
+    {
+      "actual": 19.4,
+      "predicted": 19.81
+    },
+    {
+      "actual": 29.0,
+      "predicted": 28.16
+    },
+    {
+      "actual": 16.4,
+      "predicted": 15.83
+    },
+    {
+      "actual": 25.0,
+      "predicted": 23.93
+    },
+    {
+      "actual": 25.0,
+      "predicted": 25.37
+    },
+    {
+      "actual": 17.1,
+      "predicted": 17.38
+    },
+    {
+      "actual": 23.2,
+      "predicted": 22.05
+    },
+    {
+      "actual": 10.4,
+      "predicted": 8.83
+    },
+    {
+      "actual": 19.6,
+      "predicted": 19.85
+    },
+    {
+      "actual": 17.2,
+      "predicted": 19.27
+    },
+    {
+      "actual": 27.5,
+      "predicted": 23.24
+    },
+    {
+      "actual": 23.0,
+      "predicted": 19.82
+    },
+    {
+      "actual": 50.0,
+      "predicted": 40.24
+    },
+    {
+      "actual": 17.9,
+      "predicted": 9.52
+    },
+    {
+      "actual": 9.6,
+      "predicted": 12.55
+    },
+    {
+      "actual": 17.2,
+      "predicted": 11.0
+    },
+    {
+      "actual": 22.5,
+      "predicted": 19.55
+    },
+    {
+      "actual": 21.4,
+      "predicted": 23.07
+    },
+    {
+      "actual": 12.0,
+      "predicted": 13.49
+    },
+    {
+      "actual": 19.9,
+      "predicted": 20.27
+    },
+    {
+      "actual": 19.4,
+      "predicted": 19.76
+    },
+    {
+      "actual": 13.4,
+      "predicted": 11.73
+    },
+    {
+      "actual": 18.2,
+      "predicted": 19.12
+    },
+    {
+      "actual": 24.6,
+      "predicted": 27.27
+    },
+    {
+      "actual": 21.1,
+      "predicted": 20.0
+    },
+    {
+      "actual": 24.7,
+      "predicted": 24.05
+    },
+    {
+      "actual": 8.7,
+      "predicted": 8.55
+    },
+    {
+      "actual": 27.5,
+      "predicted": 15.1
+    },
+    {
+      "actual": 20.7,
+      "predicted": 21.85
+    },
+    {
+      "actual": 36.2,
+      "predicted": 25.71
+    },
+    {
+      "actual": 31.6,
+      "predicted": 32.26
+    },
+    {
+      "actual": 11.7,
+      "predicted": 16.12
+    },
+    {
+      "actual": 39.8,
+      "predicted": 44.23
+    },
+    {
+      "actual": 13.9,
+      "predicted": 15.17
+    },
+    {
+      "actual": 21.8,
+      "predicted": 20.98
+    },
+    {
+      "actual": 23.7,
+      "predicted": 23.95
+    },
+    {
+      "actual": 17.6,
+      "predicted": 19.17
+    },
+    {
+      "actual": 24.4,
+      "predicted": 24.6
+    },
+    {
+      "actual": 8.8,
+      "predicted": 4.92
+    },
+    {
+      "actual": 19.2,
+      "predicted": 20.36
+    },
+    {
+      "actual": 25.3,
+      "predicted": 23.76
+    },
+    {
+      "actual": 20.4,
+      "predicted": 22.97
+    },
+    {
+      "actual": 23.1,
+      "predicted": 23.16
+    },
+    {
+      "actual": 37.9,
+      "predicted": 39.79
+    },
+    {
+      "actual": 15.6,
+      "predicted": 17.23
+    },
+    {
+      "actual": 45.4,
+      "predicted": 46.24
+    },
+    {
+      "actual": 15.7,
+      "predicted": 16.86
+    },
+    {
+      "actual": 22.6,
+      "predicted": 22.84
+    },
+    {
+      "actual": 14.5,
+      "predicted": 19.29
+    },
+    {
+      "actual": 18.7,
+      "predicted": 18.73
+    },
+    {
+      "actual": 17.8,
+      "predicted": 13.77
+    },
+    {
+      "actual": 16.1,
+      "predicted": 20.17
+    },
+    {
+      "actual": 20.6,
+      "predicted": 20.71
+    },
+    {
+      "actual": 31.6,
+      "predicted": 31.97
+    },
+    {
+      "actual": 29.1,
+      "predicted": 29.29
+    },
+    {
+      "actual": 15.6,
+      "predicted": 16.74
+    },
+    {
+      "actual": 17.5,
+      "predicted": 17.31
+    },
+    {
+      "actual": 22.5,
+      "predicted": 24.81
+    },
+    {
+      "actual": 19.4,
+      "predicted": 19.3
+    },
+    {
+      "actual": 19.3,
+      "predicted": 18.14
+    },
+    {
+      "actual": 8.5,
+      "predicted": 6.81
+    },
+    {
+      "actual": 20.6,
+      "predicted": 21.79
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.0
+    },
+    {
+      "actual": 17.1,
+      "predicted": 13.69
+    },
+    {
+      "actual": 14.5,
+      "predicted": 14.87
+    },
+    {
+      "actual": 50.0,
+      "predicted": 42.86
+    },
+    {
+      "actual": 14.3,
+      "predicted": 16.9
+    },
+    {
+      "actual": 12.6,
+      "predicted": 16.18
+    }
+  ],
+  "presets": [
+    {
+      "id": "suburban",
+      "name": "Suburban Family Home",
+      "subtitle": "Balanced neighborhood, good schools",
+      "values": {
+        "CRIM": 0.08,
+        "ZN": 22.0,
+        "INDUS": 5.8,
+        "CHAS": 0.0,
+        "NOX": 0.45,
+        "RM": 6.6,
+        "AGE": 42.0,
+        "DIS": 5.1,
+        "RAD": 4.0,
+        "TAX": 270.0,
+        "PTRATIO": 16.5,
+        "B": 392.0,
+        "LSTAT": 6.8
+      }
+    },
+    {
+      "id": "luxury",
+      "name": "Riverfront Luxury",
+      "subtitle": "Spacious home, Charles River view",
+      "values": {
+        "CRIM": 0.04,
+        "ZN": 30.0,
+        "INDUS": 3.4,
+        "CHAS": 1.0,
+        "NOX": 0.42,
+        "RM": 7.8,
+        "AGE": 28.0,
+        "DIS": 4.4,
+        "RAD": 3.0,
+        "TAX": 240.0,
+        "PTRATIO": 14.2,
+        "B": 395.0,
+        "LSTAT": 3.6
+      }
+    },
+    {
+      "id": "starter",
+      "name": "Starter Urban Home",
+      "subtitle": "Compact city tract, higher density",
+      "values": {
+        "CRIM": 2.8,
+        "ZN": 0.0,
+        "INDUS": 18.1,
+        "CHAS": 0.0,
+        "NOX": 0.62,
+        "RM": 5.8,
+        "AGE": 85.0,
+        "DIS": 2.3,
+        "RAD": 12.0,
+        "TAX": 480.0,
+        "PTRATIO": 20.2,
+        "B": 360.0,
+        "LSTAT": 17.5
+      }
+    }
+  ]
+}
